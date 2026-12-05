@@ -19,6 +19,7 @@ int main() {
     int total, berat, kalori;
     int diskon, totalBayar;
     int bayar, kembalian;
+    int uangMasuk;
 
     string input;
     char ulang;
@@ -154,44 +155,51 @@ int main() {
 
         cout << "------------------------------------" << endl;
 
-        // Input pembayaran
-        while (true) {
+        // Pembayaran sampai lunas
+        bayar = 0;
 
-            cout << "Uang Pembayaran (Payment) : Rp";
+        while (bayar < totalBayar) {
+
+            cout << "\nUang Pembayaran (Payment) : Rp";
 
             getline(cin, input);
 
             stringstream ss(input);
             char sisa;
 
-            if (!(ss >> bayar) || (ss >> sisa)) {
+            if (!(ss >> uangMasuk) || (ss >> sisa)) {
                 cout << "Input tidak valid! Masukkan angka." << endl;
             }
-            else if (bayar < 0) {
-                cout << "Pembayaran tidak boleh negatif!" << endl;
+            else if (uangMasuk <= 0) {
+                cout << "Pembayaran harus lebih dari 0!" << endl;
             }
             else {
-                break;
+
+                bayar = bayar + uangMasuk;
+
+                if (bayar < totalBayar) {
+
+                    cout << "Total Uang Masuk : Rp" << bayar << endl;
+
+                    cout << "Uang Kurang : Rp"
+                         << totalBayar - bayar << endl;
+
+                    cout << "Silakan lakukan pembayaran tambahan." << endl;
+                }
             }
         }
 
-        // Pengecekan pembayaran
-        if (bayar >= totalBayar) {
+        // Jika pembayaran sudah lunas
+        kembalian = bayar - totalBayar;
 
-            kembalian = bayar - totalBayar;
+        cout << "\n====================================" << endl;
+        cout << "       PEMBAYARAN BERHASIL" << endl;
+        cout << "====================================" << endl;
 
-            cout << "Kembalian (Change) : Rp" << kembalian << endl;
-            cout << "Status : Pembayaran berhasil" << endl;
-
-        }
-        else {
-
-            cout << "Uang Kurang (Insufficient Payment) : Rp"
-                 << totalBayar - bayar << endl;
-
-            cout << "Status : Pembayaran belum lunas" << endl;
-
-        }
+        cout << "Total Pembayaran : Rp" << totalBayar << endl;
+        cout << "Total Uang Masuk : Rp" << bayar << endl;
+        cout << "Kembalian        : Rp" << kembalian << endl;
+        cout << "Status           : LUNAS" << endl;
 
         cout << "====================================" << endl;
         cout << "       TERIMA KASIH TELAH MEMESAN" << endl;
