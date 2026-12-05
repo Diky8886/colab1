@@ -224,5 +224,6 @@ int main() {
     cout << "\nTerima kasih sudah memesan!" << endl;
     cout << "Thank you!" << endl;
 
+    system("pause")
     return 0;
 }
