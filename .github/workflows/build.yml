@@ -1,0 +1,25 @@
+name: Build colab1
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++
+        shell: bash
+        run: g++ colab1.cpp -o colab1.exe -static
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: colab1-exe
+          path: colab1.exe
