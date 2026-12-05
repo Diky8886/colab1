@@ -10,9 +10,7 @@ int main() {
     string nama[5] = {"Soto", "Rawon", "Pecel", "Teh", "Kopi"};
 
     int harga[5] = {15000, 20000, 10000, 3000, 5000};
-
     int beratMenu[5] = {300, 350, 250, 200, 200};
-
     int kaloriMenu[5] = {300, 400, 350, 50, 70};
 
     int jumlah[5];
@@ -43,6 +41,7 @@ int main() {
         // Menampilkan menu
         cout << "\n====================================" << endl;
         cout << "          MENU RESTORAN" << endl;
+        cout << "          RESTAURANT MENU" << endl;
         cout << "====================================" << endl;
 
         cout << "\n--- MAKANAN ---" << endl;
@@ -75,21 +74,16 @@ int main() {
             while (true) {
 
                 cout << "Jumlah " << nama[i] << " : ";
-
                 getline(cin, input);
 
                 stringstream ss(input);
                 char sisa;
 
                 if (!(ss >> jumlah[i]) || (ss >> sisa)) {
-
                     cout << "Input tidak valid! Masukkan angka." << endl;
-
                 }
                 else if (jumlah[i] < 0) {
-
                     cout << "Jumlah tidak boleh negatif!" << endl;
-
                 }
                 else {
                     break;
@@ -101,9 +95,7 @@ int main() {
         for (int i = 0; i < 5; i++) {
 
             total = total + (jumlah[i] * harga[i]);
-
             berat = berat + (jumlah[i] * beratMenu[i]);
-
             kalori = kalori + (jumlah[i] * kaloriMenu[i]);
 
         }
@@ -122,19 +114,19 @@ int main() {
         // Menampilkan struk
         cout << "\n====================================" << endl;
         cout << "          STRUK PEMBELIAN" << endl;
+        cout << "          PURCHASE RECEIPT" << endl;
         cout << "====================================" << endl;
 
         cout << "\n--- DETAIL PESANAN ---" << endl;
+        cout << "--- ORDER DETAILS ---" << endl;
 
         for (int i = 0; i < 5; i++) {
 
             if (i < 3) {
-                cout << nama[i] << " : " << jumlah[i]
-                     << " porsi" << endl;
+                cout << nama[i] << " : " << jumlah[i] << " porsi" << endl;
             }
             else {
-                cout << nama[i] << " : " << jumlah[i]
-                     << " gelas" << endl;
+                cout << nama[i] << " : " << jumlah[i] << " gelas" << endl;
             }
 
         }
@@ -145,6 +137,7 @@ int main() {
         cout << "Total Kalori : " << kalori << " kkal" << endl;
 
         cout << "\n--- RINCIAN HARGA ---" << endl;
+        cout << "--- PRICE DETAILS ---" << endl;
 
         for (int i = 0; i < 5; i++) {
 
@@ -155,16 +148,16 @@ int main() {
 
         cout << "------------------------------------" << endl;
 
-        cout << "Total Belanja : Rp" << total << endl;
-        cout << "Diskon (1%)   : Rp" << diskon << endl;
-        cout << "Total Bayar   : Rp" << totalBayar << endl;
+        cout << "Total Belanja (Total Purchase) : Rp" << total << endl;
+        cout << "Diskon (Discount)              : Rp" << diskon << endl;
+        cout << "Total Bayar (Total Payment)    : Rp" << totalBayar << endl;
 
         cout << "------------------------------------" << endl;
 
-        // Input pembayaran dan validasi
+        // Input pembayaran
         while (true) {
 
-            cout << "Uang Pembayaran : Rp";
+            cout << "Uang Pembayaran (Payment) : Rp";
 
             getline(cin, input);
 
@@ -172,14 +165,10 @@ int main() {
             char sisa;
 
             if (!(ss >> bayar) || (ss >> sisa)) {
-
                 cout << "Input tidak valid! Masukkan angka." << endl;
-
             }
             else if (bayar < 0) {
-
                 cout << "Pembayaran tidak boleh negatif!" << endl;
-
             }
             else {
                 break;
@@ -191,27 +180,28 @@ int main() {
 
             kembalian = bayar - totalBayar;
 
-            cout << "Kembalian       : Rp" << kembalian << endl;
-            cout << "Status          : Pembayaran berhasil" << endl;
+            cout << "Kembalian (Change) : Rp" << kembalian << endl;
+            cout << "Status : Pembayaran berhasil" << endl;
 
         }
         else {
 
-            cout << "Uang Kurang     : Rp"
+            cout << "Uang Kurang (Insufficient Payment) : Rp"
                  << totalBayar - bayar << endl;
 
-            cout << "Status          : Pembayaran belum lunas" << endl;
+            cout << "Status : Pembayaran belum lunas" << endl;
 
         }
 
         cout << "====================================" << endl;
         cout << "       TERIMA KASIH TELAH MEMESAN" << endl;
+        cout << "          THANK YOU FOR ORDERING" << endl;
         cout << "====================================" << endl;
 
         // Pemesanan ulang
         while (true) {
 
-            cout << "\nApakah ingin memesan lagi? (Y/N): ";
+            cout << "\nApakah ingin memesan lagi? (Order Again) (Y/N): ";
 
             getline(cin, input);
 
@@ -232,6 +222,7 @@ int main() {
     } while (ulang == 'Y' || ulang == 'y');
 
     cout << "\nTerima kasih sudah memesan!" << endl;
+    cout << "Thank you!" << endl;
 
     return 0;
 }
