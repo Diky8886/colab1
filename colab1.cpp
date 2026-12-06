@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -24,6 +23,20 @@ int main() {
     string input;
     char ulang;
 
+        // Tampilan pembuka
+    cout << "====================================" << endl;
+    cout << "                                    " << endl;
+    cout << "      SELAMAT DATANG DI TOKO " << endl;
+    cout << "            SETO RAWON" << endl;
+    cout << "                                    " << endl;
+    cout << "====================================" << endl;
+
+    cout << "\nNikmati berbagai pilihan makanan dan minuman kami!" << endl;
+    cout << "Enjoy our various selections of food and drinks!" << endl;
+
+    cout << "\nTekan Enter untuk melanjutkan...";
+    getline(cin, input);
+
     do {
 
         // Reset data pesanan
@@ -42,27 +55,32 @@ int main() {
         // Menampilkan menu
         cout << "\n====================================" << endl;
         cout << "          MENU RESTORAN" << endl;
-        cout << "          RESTAURANT MENU" << endl;
+        cout << "         RESTAURANT MENU" << endl;
         cout << "====================================" << endl;
 
         cout << "\n--- MAKANAN ---" << endl;
 
         cout << "\n1. Soto  : Rp15.000 (300 gram | 300 kkal)" << endl;
         cout << "   Soto adalah makanan berkuah dengan potongan ayam, bihun, dan sayuran." << endl;
-
+        cout << "  (Soto is a traditional soup containing chicken pieces, rice vermicelli, and vegetables)." << endl;
+        
         cout << "\n2. Rawon : Rp20.000 (350 gram | 400 kkal)" << endl;
         cout << "   Rawon adalah makanan berkuah hitam khas Jawa Timur dengan daging sapi." << endl;
-
+        cout << "  (Rawon is a traditional East Javanese black soup made with beef)." << endl;
+        
         cout << "\n3. Pecel : Rp10.000 (250 gram | 350 kkal)" << endl;
         cout << "   Pecel adalah makanan berupa sayuran rebus dengan bumbu kacang." << endl;
+        cout << "  (Pecel is a traditional dish consisting of boiled vegetables served with peanut sauce)." << endl;
 
         cout << "\n--- MINUMAN ---" << endl;
 
         cout << "\n4. Teh   : Rp3.000 (200 gram | 50 kkal)" << endl;
         cout << "   Teh adalah minuman yang dibuat dari seduhan daun teh." << endl;
+        cout << "  (Tea is a beverage made from brewed tea leaves)." << endl;
 
         cout << "\n5. Kopi  : Rp5.000 (200 gram | 70 kkal)" << endl;
         cout << "   Kopi adalah minuman yang dibuat dari biji kopi." << endl;
+        cout << "  (Coffee is a beverage made from coffee beans)." << endl;
 
         cout << "====================================" << endl;
 
@@ -202,8 +220,8 @@ int main() {
         cout << "Status           : LUNAS" << endl;
 
         cout << "====================================" << endl;
-        cout << "       TERIMA KASIH TELAH MEMESAN" << endl;
-        cout << "          THANK YOU FOR ORDERING" << endl;
+        cout << "     TERIMA KASIH TELAH MEMESAN" << endl;
+        cout << "       THANK YOU FOR ORDERING" << endl;
         cout << "====================================" << endl;
 
         // Pemesanan ulang
